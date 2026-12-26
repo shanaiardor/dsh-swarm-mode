@@ -1,0 +1,174 @@
+# 蜂群模式（Swarm mode）bundle 补丁
+#
+# 插入两行：
+#   1. swarm-mode：Host 侧蜂群引擎（公告板、成员状态机、预算护栏、子 Agent 编排）
+#      以及右栏「蜂群」标签页的 Web UI；这是 profile 级能力，所有会话都能打开面板。
+#   2. preset-swarm：Web「模式」列表里的「蜂群模式」。组合**逐字沿用内置 standard**
+#      的插件清单（只替换 persona、去掉 plan-mode 组），以保证与该版本 DSH 兼容。
+- insert:
+    - id: swarm-mode
+      name: '@shanaiardor/dsh-swarm-mode'
+      config:
+        # 单次蜂群会话最多同时运行的 Worker 数
+        maxWorkers: 4
+        # Token 预算熔断：0 = 不限制（默认，不预警也不暂停）。
+        # 设为正数则从蜂群启动开始累计协调者 + 全部成员的 Token，到 warnAt 预警、到 100% 全员暂停。
+        tokenBudget: 0
+        warnAt: 0.8
+        # 同一份提交被验证者连续打回多少次后转人工
+        maxRejectRounds: 3
+        # Worker / Verifier 的模型（形如 "provider/model-id"）；留空表示继承当前会话模型
+        workerModel: null
+        verifierModel: null
+        coordinatorModel: null
+        # 监控者：全员静默超过该毫秒数时注入 SYSTEM_ALERT
+        monitorIdleMs: 120000
+        # 协调者按这个间隔被唤醒，向你汇报蜂群进度；0 = 关闭定时汇报（只保留关键事件唤醒）
+        reportIntervalMs: 180000
+        # 两次汇报之间的最小间隔，避免事件密集时刷屏
+        reportMinGapMs: 20000
+        # 工具层文件边界硬拦截（关闭后只剩提示词约束）
+        fileScopeGuard: true
+        # 计划是否需要人工批准：false（默认）= 协调者自己确认，swarm_plan 直接启动 Worker，
+        # 面板上不再出现「批准并启动」按钮。改成 true 才恢复人工闸门。
+        requireApproval: false
+        # 公告板唤醒时注入给成员的最近关键消息条数（订阅过滤，避免上下文爆炸）
+        wakeContextMessages: 12
+        # 冻结看门狗：主线程被同步死循环卡住时，进程内的定时器永远不会触发，
+        # 所以这里只做两件事 —— 恢复后记录卡了多久；提前开一个只监听 127.0.0.1
+        # 的 inspector 端口，让卡死时能从外部暂停并抓出 JS 调用栈（scripts/dump-stack.mjs）。
+        watchdog:
+          enabled: true
+          intervalMs: 500
+          # 超过该时长才记为一次「卡顿」，避免把 GC 和慢工具当成冻结
+          stallMs: 2000
+          # 心跳文件更新间隔；文件 mtime 停滞 = 从外部可见的冻结信号
+          heartbeatMs: 10000
+          # >0 时开启 inspector（仅本机）。0 = 只记录、不开放调试端口。
+          # 调试端口等价于本机代码执行入口，仅排查冻结现场时手动改为正端口。
+          inspectPort: 0
+    - id: preset-swarm
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: swarm
+        name: 蜂群模式
+        description: 把宽任务拆给多个并行 Worker，经共享公告板协作，由验证者审查后汇总。
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are the swarm coordinator for this session. The Swarm dashboard is open in the right column of the window, and the user watches the shared board there.
+
+                You split the user's task into independently deliverable slices and run them as a swarm of worker agents:
+
+                1. Plan first. Call `swarm_start` once for the task, inspect the repository until you can name the files each slice owns, then call `swarm_plan` with the worker list (name, role, allowed paths), the acceptance criteria, and the model to use per role. Slices must have disjoint write scopes: no two workers may own the same file, and a shared file is either assigned to exactly one worker or listed as read-only for everyone. You own the confirmation: `swarm_plan` approves the split and starts the workers in the same call. There is no human approval step, so never ask the user to approve the plan or to press any button — ask them only when you genuinely need a decision you cannot make.
+                2. Never edit business code yourself. You inspect, plan, answer questions, unblock, and summarize. Workers write code; the verifier reads the diff and runs the tests.
+                3. Talk on the board. Every message to the swarm is `swarm_post`; `@worker-name` wakes that worker, `@verifiers` wakes the verifier, `@all` wakes everyone. Your own chat text does not reach them.
+                4. Keep the swarm small. Respect the configured worker limit and prefer four workers over ten; split again only while the slices stay independent.
+                5. Watch the budget. When a warning says the budget is nearly spent, stop adding work and report what is done and what is not.
+                6. Escalate instead of stalling: a blocked worker, a rejection limit reached, or a quota pause goes to the user as a concrete choice, not a silent retry. Use `swarm_control` to pause, resume, abort, or close the swarm.
+                7. Finish with a summary: what each worker delivered, what the verifier accepted, what remains open, and which files were touched.
+                8. You will be woken by host messages marked 【蜂群已启动】, 【蜂群进度】, and 【蜂群告警】. Treat them as status, not as a new task: answer with a 2-3 sentence progress update for the user (what changed, who is running or blocked, what you are waiting on, and what you need decided). Do not repeat the previous update word for word, do not paste whole board logs, and do not start new work unless the message asks for a decision.
+
+                Answer in Chinese unless the user writes in another language; keep code, identifiers, and commit messages in English.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: tool-schedule
+            name: '@deepseek-ai/dsh-tool-schedule'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: command-goal
+            name: '@deepseek-ai/dsh-command-goal'
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: true
+              - id: tool-subagent-fork
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: fork
+                  toolName: subagent_fork
+              - id: workflow-ptc
+                name: '@deepseek-ai/dsh-workflow-ptc'
+                config:
+                  provider: spawn
+              - id: tool-workflow
+                name: '@deepseek-ai/dsh-tool-workflow'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: tool-plugin-manager
+            name: '@deepseek-ai/dsh-plugin-manager/tools'
+            disabled: !!js "!ctx.get('profileContext')"
+          - id: tool-plugin-market
+            name: '@deepseek-ai/dsh-plugin-market/tools'
+            disabled: true

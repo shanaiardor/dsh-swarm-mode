@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Swarm mode (Whale Edition)",
+    "description": "Runs a broad task as a swarm of parallel worker agents coordinated through one shared board: the coordinator splits the work, enforces disjoint file write scopes at the tool layer, and launches workers automatically while a verifier reviews diffs and runs tests. The right-column Swarm dashboard features a Q-style Fat Whale theme with a bubble Board, responsive Member cards (with direct notes, wake/sleep controls, and child-session links), and an interactive Aquarium topology graph. Open it from the Swarm tab or composer whale button, and pick Swarm mode when starting a session.",
+    "detail": "docs/DETAIL.md"
+  }
+}

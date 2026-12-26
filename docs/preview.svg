@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none" role="img" aria-label="Q-style Fat Whale Swarm dashboard docked beside the coordinator conversation">
+  <defs>
+    <linearGradient id="dsh-sw-topbar" x1="286" y1="20" x2="622" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBF3FF"/>
+      <stop offset="100%" stop-color="#F7FAFF"/>
+    </linearGradient>
+    <linearGradient id="dsh-sw-aqua" x1="298" y1="184" x2="298" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F7FF"/>
+      <stop offset="100%" stop-color="#DFEEFF"/>
+    </linearGradient>
+    <linearGradient id="dsh-sw-bar" x1="510" y1="38" x2="564" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B74DC"/>
+      <stop offset="100%" stop-color="#4EC9F0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left column: Coordinator conversation pane -->
+  <rect x="18" y="20" width="254" height="260" rx="14" fill="#F4F8FE" stroke="#C5D8F2" stroke-width="1.6"/>
+  <rect x="34" y="36" width="104" height="9" rx="4.5" fill="#B7CEEC"/>
+  <!-- User bubble -->
+  <rect x="74" y="58" width="182" height="34" rx="11" fill="#FFFFFF" stroke="#D2E2F7" stroke-width="1.2"/>
+  <rect x="88" y="68" width="132" height="6" rx="3" fill="#B9D0EE"/>
+  <rect x="88" y="79" width="84" height="5" rx="2.5" fill="#DAE7F8"/>
+  <!-- Coordinator reply bubble with mini whale-maid icon -->
+  <circle cx="46" cy="116" r="11" fill="#E6F0FF" stroke="#9ABEF8" stroke-width="1.2"/>
+  <path d="M39 115C39 109 42 107 46 107C50 107 53 109 53 115L53 121C51 123 41 123 39 121Z" fill="#4B74DC" stroke="#263258" stroke-width="1.1"/>
+  <ellipse cx="46" cy="117" rx="5.5" ry="4.6" fill="#FFF5EE" stroke="#263258" stroke-width="1"/>
+  <circle cx="44" cy="117" r="1.1" fill="#263258"/>
+  <circle cx="48" cy="117" r="1.1" fill="#263258"/>
+  <rect x="64" y="102" width="192" height="48" rx="11" fill="#FFFFFF" stroke="#C6DBF6" stroke-width="1.2"/>
+  <rect x="76" y="114" width="128" height="6" rx="3" fill="#9BBCEF"/>
+  <rect x="76" y="125" width="160" height="5.5" rx="2.75" fill="#D5E4F7"/>
+  <rect x="76" y="135" width="102" height="5.5" rx="2.75" fill="#E2EDFA"/>
+  <!-- Progress status card -->
+  <rect x="34" y="162" width="222" height="36" rx="11" fill="#FFFFFF" stroke="#CBE7DC" stroke-width="1.2"/>
+  <circle cx="50" cy="180" r="6" fill="#34C79B"/>
+  <rect x="64" y="173" width="110" height="6" rx="3" fill="#94D7C0"/>
+  <rect x="64" y="183" width="154" height="5" rx="2.5" fill="#D6EFE6"/>
+  <!-- Composer bar with whale toggle pill -->
+  <rect x="34" y="218" width="222" height="48" rx="12" fill="#FFFFFF" stroke="#C5D8F2" stroke-width="1.3"/>
+  <rect x="46" y="230" width="144" height="6" rx="3" fill="#DAE7F8"/>
+  <rect x="46" y="244" width="54" height="14" rx="7" fill="#EAF2FF" stroke="#4B74DC" stroke-width="1.2"/>
+  <circle cx="56" cy="251" r="4" fill="#4B74DC"/>
+  <rect x="64" y="249" width="28" height="4" rx="2" fill="#4B74DC"/>
+  <circle cx="240" cy="250" r="8" fill="#4B74DC"/>
+
+  <!-- Right column: Q-style Fat Whale Swarm Dashboard -->
+  <rect x="286" y="20" width="336" height="260" rx="16" fill="#FFFFFF" stroke="#B6CEF0" stroke-width="1.8"/>
+  <!-- Ocean TopBar -->
+  <path d="M286 36C286 27.16 293.16 20 302 20H606C614.84 20 622 27.16 622 36V64H286V36Z" fill="url(#dsh-sw-topbar)"/>
+  <line x1="286" y1="64" x2="622" y2="64" stroke="#D1E1F7" stroke-width="1.2"/>
+  <!-- Chief Whale Maid Avatar in TopBar -->
+  <circle cx="310" cy="42" r="14" fill="#E6F0FF" stroke="#93BAF8" stroke-width="1.4"/>
+  <path d="M300 44Q295 45 296 48Q299 49 302 47Z" fill="#3A5EC0" stroke="#263258" stroke-width="1"/>
+  <path d="M320 44Q325 45 324 48Q321 49 318 47Z" fill="#3A5EC0" stroke="#263258" stroke-width="1"/>
+  <path d="M301 41C300 34 304 31 310 31C316 31 320 34 319 41L319 49C316 52 304 52 301 49Z" fill="#4B74DC" stroke="#263258" stroke-width="1.2"/>
+  <path d="M302 36Q304 31 307 32Q310 29 313 32Q316 31 318 36Q314 34 310 34Q306 34 302 36Z" fill="#FFFFFF" stroke="#263258" stroke-width="1"/>
+  <ellipse cx="310" cy="44" rx="7" ry="5.8" fill="#FFF5EE" stroke="#263258" stroke-width="1.1"/>
+  <circle cx="307" cy="44" r="1.5" fill="#263258"/>
+  <circle cx="313" cy="44" r="1.5" fill="#263258"/>
+  <ellipse cx="304.5" cy="46.2" rx="1.6" ry="0.9" fill="#FF9EB5"/>
+  <ellipse cx="315.5" cy="46.2" rx="1.6" ry="0.9" fill="#FF9EB5"/>
+  <polygon points="310,49.5 312.2,51.2 310,53 307.8,51.2" fill="#58D1FF" stroke="#263258" stroke-width="0.9"/>
+
+  <!-- TopBar title, green status pill, token progress bar & pill controls -->
+  <rect x="332" y="34" width="76" height="8" rx="4" fill="#6D8EC9"/>
+  <rect x="332" y="46" width="44" height="6" rx="3" fill="#BBD1F0"/>
+  <rect x="416" y="34" width="42" height="14" rx="7" fill="#E3F9F1" stroke="#7ADCC0" stroke-width="1.1"/>
+  <circle cx="425" cy="41" r="3" fill="#34C79B"/>
+  <rect x="432" y="39" width="20" height="4" rx="2" fill="#299E7B"/>
+  <rect x="468" y="35" width="70" height="12" rx="6" fill="#FFFFFF" stroke="#C5D8F2" stroke-width="1.1"/>
+  <rect x="472" y="38.5" width="42" height="5" rx="2.5" fill="url(#dsh-sw-bar)"/>
+  <rect x="548" y="34" width="32" height="14" rx="7" fill="#FFFFFF" stroke="#C5D8F2" stroke-width="1.1"/>
+  <rect x="586" y="34" width="24" height="14" rx="7" fill="#FFF0F3" stroke="#F6B2C1" stroke-width="1.1"/>
+
+  <!-- Segmented Pill Tabs -->
+  <rect x="298" y="72" width="168" height="22" rx="11" fill="#EEF4FD" stroke="#CCDEF5" stroke-width="1.1"/>
+  <rect x="301" y="75" width="54" height="16" rx="8" fill="#FFFFFF"/>
+  <rect x="311" y="81" width="34" height="4.5" rx="2.25" fill="#4B74DC"/>
+  <rect x="366" y="81" width="34" height="4.5" rx="2.25" fill="#99B5DC"/>
+  <rect x="420" y="81" width="34" height="4.5" rx="2.25" fill="#99B5DC"/>
+  <rect x="556" y="74" width="54" height="18" rx="9" fill="#EEF4FD" stroke="#CCDEF5" stroke-width="1.1"/>
+  <circle cx="567" cy="83" r="4" fill="#4B74DC"/>
+  <rect x="575" y="81" width="26" height="4.5" rx="2.25" fill="#6D8EC9"/>
+
+  <!-- Bubble Board Card 1 (Worker whale diff summary) -->
+  <rect x="298" y="102" width="312" height="34" rx="12" fill="#F9FBFF" stroke="#CBE0F8" stroke-width="1.2"/>
+  <rect x="299" y="108" width="3" height="22" rx="1.5" fill="#4EC9F0"/>
+  <circle cx="318" cy="119" r="10" fill="#E4F8FE" stroke="#8CE2FA" stroke-width="1.2"/>
+  <path d="M311 120C311 115 314 113 318 113C322 113 324 115 324 120C324 123 321 125 318 125C314 125 311 123 311 120Z" fill="#45BCE0" stroke="#263258" stroke-width="1"/>
+  <circle cx="316" cy="119" r="1.1" fill="#263258"/>
+  <circle cx="320" cy="119" r="1.1" fill="#263258"/>
+  <rect x="336" y="110" width="60" height="6" rx="3" fill="#6B8DC6"/>
+  <rect x="404" y="110" width="44" height="6" rx="3" fill="#B9E9F8"/>
+  <rect x="336" y="121" width="214" height="5.5" rx="2.75" fill="#D5E5F8"/>
+
+  <!-- Bubble Board Card 2 (Inspector whale review pass) -->
+  <rect x="298" y="142" width="312" height="34" rx="12" fill="#F4FCF8" stroke="#A6E3CD" stroke-width="1.2"/>
+  <rect x="299" y="148" width="3" height="22" rx="1.5" fill="#34C79B"/>
+  <circle cx="318" cy="159" r="10" fill="#EAF3FF" stroke="#90B8F8" stroke-width="1.2"/>
+  <path d="M311 160C311 155 314 153 318 153C322 153 324 155 324 160C324 163 321 165 318 165C314 165 311 163 311 160Z" fill="#5B7EE6" stroke="#263258" stroke-width="1"/>
+  <circle cx="315.8" cy="159" r="2.2" fill="none" stroke="#263258" stroke-width="0.9"/>
+  <circle cx="320.4" cy="159" r="2.2" fill="none" stroke="#263258" stroke-width="0.9"/>
+  <rect x="336" y="150" width="54" height="6" rx="3" fill="#3B9B7B"/>
+  <rect x="398" y="150" width="46" height="6" rx="3" fill="#B5EBD8"/>
+  <rect x="336" y="161" width="196" height="5.5" rx="2.75" fill="#CDECE0"/>
+
+  <!-- Mini Ocean Aquarium Topology Inset -->
+  <rect x="298" y="184" width="312" height="84" rx="13" fill="url(#dsh-sw-aqua)" stroke="#C2D9F5" stroke-width="1.2"/>
+  <path d="M298 250Q370 236 454 248T610 244V268H298Z" fill="#5A8AF2" opacity="0.1"/>
+  <circle cx="324" cy="202" r="4" fill="#BEE6FF" stroke="#6CA8FF" stroke-width="1"/>
+  <circle cx="586" cy="200" r="5" fill="#BEE6FF" stroke="#6CA8FF" stroke-width="1"/>
+
+  <!-- Curved Bubble Trails -->
+  <path d="M360 226Q406 202 444 214" stroke="#5B8AF2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M360 228Q406 250 444 242" stroke="#5B8AF2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M476 214Q518 206 544 224" stroke="#34C79B" stroke-width="2" stroke-linecap="round"/>
+  <path d="M476 242Q518 248 544 232" stroke="#FF6B8A" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round"/>
+
+  <!-- Aquarium Node 1: Coordinator Whale (left) -->
+  <circle cx="344" cy="226" r="18" fill="none" stroke="#34C79B" stroke-width="2" opacity="0.35"/>
+  <circle cx="344" cy="226" r="14" fill="#E8F1FF" stroke="#4B74DC" stroke-width="1.6"/>
+  <path d="M336 226C336 219 339 216 344 216C349 216 352 219 352 226L352 232C349 234 339 234 336 232Z" fill="#4B74DC" stroke="#263258" stroke-width="1.2"/>
+  <ellipse cx="344" cy="227.5" rx="6.2" ry="5" fill="#FFF5EE" stroke="#263258" stroke-width="1"/>
+  <circle cx="341.8" cy="227.2" r="1.2" fill="#263258"/>
+  <circle cx="346.2" cy="227.2" r="1.2" fill="#263258"/>
+
+  <!-- Aquarium Node 2: Worker Whale A (top-mid, sky cyan) -->
+  <circle cx="460" cy="212" r="13" fill="#E4F8FE" stroke="#45BCE0" stroke-width="1.5"/>
+  <path d="M452 213C452 207 455 205 460 205C465 205 467 208 467 213C467 217 464 219 460 219C455 219 452 217 452 213Z" fill="#45BCE0" stroke="#263258" stroke-width="1.1"/>
+  <circle cx="458" cy="212" r="1.1" fill="#263258"/>
+  <circle cx="462.2" cy="212" r="1.1" fill="#263258"/>
+
+  <!-- Aquarium Node 3: Worker Whale B (bottom-mid, lavender) -->
+  <circle cx="460" cy="244" r="13" fill="#EFEBFF" stroke="#8C7FF6" stroke-width="1.5"/>
+  <path d="M452 245C452 239 455 237 460 237C465 237 467 240 467 245C467 249 464 251 460 251C455 251 452 249 452 245Z" fill="#8C7FF6" stroke="#263258" stroke-width="1.1"/>
+  <circle cx="458" cy="244" r="1.1" fill="#263258"/>
+  <circle cx="462.2" cy="244" r="1.1" fill="#263258"/>
+
+  <!-- Aquarium Node 4: Verifier Whale (right, indigo + glasses) -->
+  <circle cx="560" cy="228" r="14" fill="#EAF3FF" stroke="#5B7EE6" stroke-width="1.6"/>
+  <path d="M552 229C552 223 555 221 560 221C565 221 568 224 568 229C568 233 565 235 560 235C555 235 552 233 552 229Z" fill="#5B7EE6" stroke="#263258" stroke-width="1.1"/>
+  <circle cx="557.5" cy="228.5" r="2.5" fill="none" stroke="#263258" stroke-width="1"/>
+  <circle cx="562.5" cy="228.5" r="2.5" fill="none" stroke="#263258" stroke-width="1"/>
+</svg>

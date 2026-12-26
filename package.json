@@ -1,0 +1,59 @@
+{
+  "name": "@shanaiardor/dsh-swarm-mode",
+  "version": "0.2.0",
+  "description": "Swarm mode for DeepSeek Harness: a Q-style Fat Whale themed multi-agent board, member inspector, and aquarium topology dashboard for coordinated parallel work.",
+  "license": "MIT",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shanaiardor/dsh-swarm-mode.git"
+  },
+  "homepage": "https://github.com/shanaiardor/dsh-swarm-mode#readme",
+  "bugs": {
+    "url": "https://github.com/shanaiardor/dsh-swarm-mode/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "swarm",
+    "multi-agent",
+    "whale"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}
