@@ -1,6 +1,6 @@
 {
   "name": "@shanaiardor/dsh-swarm-mode",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Swarm mode for DeepSeek Harness: a Q-style Fat Whale themed multi-agent board, member inspector, and aquarium topology dashboard for coordinated parallel work.",
   "license": "MIT",
   "type": "module",
